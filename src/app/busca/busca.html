@@ -1,35 +1,36 @@
 <div class="container">
-    <h2>Buscar Deputado</h2>
-  
-    <!-- Formulário -->
-    <form [formGroup]="formulario" (ngSubmit)="buscar()">
-      <label for="nome">Nome do Deputado:</label>
-      <input id="nome" type="text" formControlName="nome" placeholder="Digite o nome">
-  
-      <!-- Validações -->
-      <div class="erro" *ngIf="formulario.get('nome')?.touched && formulario.get('nome')?.invalid">
-        <small *ngIf="formulario.get('nome')?.errors?.['required']">O nome é obrigatório.</small>
-        <small *ngIf="formulario.get('nome')?.errors?.['minlength']">Digite pelo menos 2 caracteres.</small>
-      </div>
-  
-      <button type="submit" [disabled]="carregando">Buscar</button>
-    </form>
-  
-    <!-- Loading -->
-    <p *ngIf="carregando">Carregando...</p>
-  
-    <!-- Resultados -->
-    <div *ngIf="resultados.length > 0">
-      <h3>Resultados:</h3>
-      <ul>
-        <li *ngFor="let dep of resultados">
-          <strong>{{ dep.nomeCivil }}</strong> - {{ dep.siglaPartido }}/{{ dep.siglaUf }} (ID: {{ dep.id }})
-        </li>       
-      </ul>
+  <h2>Buscar Deputado</h2>
+
+  <!-- Formulário -->
+  <form [formGroup]="formulario" (ngSubmit)="buscar()">
+    <label for="nome">Nome do Deputado:</label>
+    <input id="nome" type="text" formControlName="nome" placeholder="Digite o nome">
+
+    <!-- Validações -->
+    <div class="erro" *ngIf="formulario.get('nome')?.touched && formulario.get('nome')?.invalid">
+      <small *ngIf="formulario.get('nome')?.errors?.['required']">O nome é obrigatório.</small>
+      <small *ngIf="formulario.get('nome')?.errors?.['minlength']">Digite pelo menos 2 caracteres.</small>
     </div>
-  
-    <!-- Nenhum resultado -->
-    <p *ngIf="!carregando && resultados.length === 0 && formulario.touched">
-      Nenhum deputado encontrado.
-    </p>
+
+    <button type="submit" [disabled]="carregando">Buscar</button>
+  </form>
+
+  <!-- Loading -->
+  <p *ngIf="carregando">Carregando...</p>
+
+  <!-- Resultados -->
+  <div *ngIf="resultados.length > 0">
+    <h3>Resultados:</h3>
+    <ul>
+      <li *ngFor="let dep of resultados">
+        <br><img [src]="dep.urlFoto" alt="Foto de {{ dep.nome }}" width="80">
+        <br><strong>{{ dep.nome }}</strong> - {{ dep.siglaPartido }}/{{ dep.siglaUf }} (ID: {{ dep.id }})
+      </li>       
+    </ul>
   </div>
+
+  <!-- Nenhum resultado -->
+  <p *ngIf="!carregando && resultados.length === 0 && formulario.touched">
+    Nenhum deputado encontrado.
+  </p>
+</div>
