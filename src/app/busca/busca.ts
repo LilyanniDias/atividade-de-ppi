@@ -38,7 +38,7 @@ export class Busca {
     this.deputadoService.buscarDeputadoPorNome(nome).subscribe({
       next: (res) => {
         console.log(res.dados);
-        this.resultados = res.dados; // agora tipado como Deputado[]
+        this.resultados = res.dados; 
         this.carregando = false;
       },
       error: (err) => {

@@ -4,7 +4,7 @@ export interface Deputado {
     siglaPartido: string;
     siglaUf: string;
     idLegislatura: number;
-    email?: string;   // pode vir null
+    email?: string;   
     urlFoto: string;
     nomeCivil: string;
     
